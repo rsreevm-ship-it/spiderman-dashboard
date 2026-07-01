@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<!-- saved from url=(0084)file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIDER-MAN | Public Safety &amp; Incident Command Dashboard</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Futuristic crime analytics, case management, and public safety dashboard for citizens and law enforcement officers. Powered by SPIDER-MAN AI.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/styles.css">
+    <!-- Chart.js Library via CDN -->
+    <script src="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/chart.js.download"></script>
+</head>
+<body>
+
+    <!-- Cyber Background Patterns -->
+    <div class="cyber-grid-background"></div>
+
+    <!-- 1. Collapsible Sidebar Navigation -->
+    <aside class="app-sidebar" id="app-sidebar">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-spider logo-icon"></i>
+            <span class="logo-text">SPIDER-MAN</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item active" data-page="dashboard" id="nav-dashboard" style="display: flex;">
+                <i class="fa-solid fa-chart-line"></i><span>Overview</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="complaints" id="nav-complaints" style="display: flex;">
+                <i class="fa-solid fa-file-invoice-dollar"></i><span>Complaints Registry</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="cases" id="nav-cases" style="display: flex;">
+                <i class="fa-solid fa-folder-open"></i><span>Case Board</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="analytics" id="nav-analytics" style="display: flex;">
+                <i class="fa-solid fa-shield-virus"></i><span>Crime Analytics</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="officer" id="nav-officer" style="display: flex;">
+                <i class="fa-solid fa-user-shield"></i><span>Officer Center</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="citizen-portal" id="nav-citizen-portal" style="display: flex;">
+                <i class="fa-solid fa-users"></i><span>Citizen Portal</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="success-stories" id="nav-success-stories" style="display: flex;">
+                <i class="fa-solid fa-trophy"></i><span>Success Gallery</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="monitoring" id="nav-monitoring" style="display: flex;">
+                <i class="fa-solid fa-radio"></i><span>Live Monitor</span>
+            </a>
+            <a href="file:///C:/Users/Rithanya/.gemini/antigravity/scratch/spiderman_dashboard/index.html#" class="nav-item" data-page="settings" id="nav-settings" style="display: flex;">
+                <i class="fa-solid fa-sliders"></i><span>Settings HUD</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <span>SPDR-SYS v3.4.15</span><br>
+            <span>District Security Core</span>
+        </div>
+    </aside>
+
+    <!-- 2. Main Area -->
+    <div class="main-wrapper">
+        
+        <!-- Header HUD Area -->
+        <header class="app-header">
+            <div class="header-title-bar">
+                <button class="menu-toggle-btn" id="mobile-menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1 class="header-title" id="header-main-title">Incident Command Center</h1>
+            </div>
+
+            <!-- Role Selector & Status Heartbeat -->
+            <div class="header-controls">
+                <div class="ticker-heartbeat" id="channel-heartbeat-status" style="border-color: rgba(176, 38, 255, 0.3); color: var(--neon-purple);">
+                    <div class="heartbeat-dot"></div>
+                    <span id="hub-status-txt">COMMAND CHIEF ACCESS GRANTED</span>
+                </div>
+
+                <div class="role-switcher-container">
+                    <button class="role-btn" data-role="citizen">Citizen</button>
+                    <button class="role-btn" data-role="officer">Officer</button>
+                    <button class="role-btn active" data-role="chief">Chief</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Critical Alerts Banner (Flashes when a live critical alarm occurs) -->
+        <div id="header-alert-banner" style="display:none; background:rgba(255, 59, 59, 0.15); border-bottom:1px solid var(--alert-red); color:var(--text-white); padding:8px 32px; font-size:0.8rem; align-items:center; gap:12px; font-family:&#39;Orbitron&#39;, sans-serif;">
+            <i class="fa-solid fa-triangle-exclamation" style="color:var(--alert-red); animation:dotPulse 1s infinite"></i>
+            <span id="header-alert-text"></span>
+        </div>
+
+        <!-- ==========================================================================
+           PAGE CONTAINERS
+           ========================================================================== -->
+
+        <!-- A. EXECUTIVE OVERVIEW PAGE -->
+        <main class="page-container active" id="dashboard-page">
+            <div class="page-header">
+                <h2>District Command Overview</h2>
+                <p class="page-subtitle">Real-time public safety indicators and executive crime reduction metrics.</p>
+            </div>
+
+            <!-- Metric widgets row -->
+            <section class="metrics-section">
+                <!-- Card 1 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Total Complaints Registry</div>
+                    <div class="kpi-value" id="kpi-total-complaints">4</div>
+                    <div class="kpi-trend neutral"><i class="fa-solid fa-minus"></i> <span>Live Sync</span></div>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Active Investigations</div>
+                    <div class="kpi-value" id="kpi-active-cases">3</div>
+                    <div class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> <span>+2% this week</span></div>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Resolved Cases</div>
+                    <div class="kpi-value" id="kpi-resolved-cases">1</div>
+                    <div class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> <span>+5% monthly</span></div>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Emergency Incident Alerts</div>
+                    <div class="kpi-value" id="kpi-emergency-incidents" style="color:var(--alert-red); text-shadow:0 0 10px var(--alert-red-glow);">1</div>
+                    <div class="kpi-trend down"><i class="fa-solid fa-arrow-trend-down"></i> <span style="color:var(--success-green)">-10% vs average</span></div>
+                </div>
+                <!-- Card 5 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Crime Reduction</div>
+                    <div class="kpi-value" style="color:var(--success-green); text-shadow:0 0 10px var(--success-green-glow);">14.2%</div>
+                    <div class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> <span style="color:var(--success-green)">Target reached</span></div>
+                </div>
+                <!-- Card 6 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Avg Resolution Speed</div>
+                    <div class="kpi-value">4.5 days</div>
+                    <div class="kpi-trend down"><i class="fa-solid fa-arrow-trend-down"></i> <span style="color:var(--success-green)">-0.8 days reduction</span></div>
+                </div>
+                <!-- Card 7 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Citizen Trust Index</div>
+                    <div class="kpi-value" style="color:var(--accent-blue)">94.8%</div>
+                    <div class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> <span style="color:var(--success-green)">A+ Grade</span></div>
+                </div>
+                <!-- Card 8 -->
+                <div class="glass-card kpi-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="kpi-label">Officer Efficiency Rating</div>
+                    <div class="kpi-value" id="kpi-resolution-rate">25%</div>
+                    <div class="kpi-trend neutral"><i class="fa-solid fa-minus"></i> <span>Consistent</span></div>
+                </div>
+            </section>
+
+            <!-- Charts and maps panels -->
+            <section class="dashboard-grid">
+                <div class="glass-card glow-cyan" style="grid-column: span 2;">
+                    <div class="card-header-row">
+                        <div class="card-title"><i class="fa-solid fa-chart-line"></i> Crime Growth &amp; Trend Analytics</div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="chart-crime-trends" width="456" height="280" style="display: block; box-sizing: border-box; height: 280px; width: 456px;"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="grid-column: span 2;">
+                    <div class="card-header-row">
+                        <div class="card-title"><i class="fa-solid fa-chart-bar"></i> Incident Category Distribution</div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="chart-monthly-complaints" width="456" height="280" style="display: block; box-sizing: border-box; height: 280px; width: 456px;"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- B. ONLINE COMPLAINT REGISTRATION -->
+        <main class="page-container" id="complaints-page">
+            <div class="page-header">
+                <h2>Safety Complaint Registration</h2>
+                <p class="page-subtitle">Submit cyber, physical, or property security breaches directly to dispatch networks.</p>
+            </div>
+
+            <div class="form-grid-layout">
+                <!-- Complaint Form -->
+                <section class="glass-card">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <h3 class="card-title" style="margin-bottom:20px"><i class="fa-solid fa-pen-to-square"></i> Citizen Registry Form</h3>
+                    
+                    <form id="citizen-complaint-form" class="cyber-form">
+                        <div class="form-group">
+                            <label class="form-label" for="form-citizen-name">Full Name *</label>
+                            <input type="text" class="cyber-input" id="form-citizen-name" placeholder="Johnathan Osborn" required="">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="form-citizen-phone">Contact Number *</label>
+                            <input type="tel" class="cyber-input" id="form-citizen-phone" placeholder="+1-555-0199" required="">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="form-citizen-email">Email Address</label>
+                            <input type="email" class="cyber-input" id="form-citizen-email" placeholder="j.osborn@oscorp-tech.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="form-category">Complaint Category</label>
+                            <select class="cyber-select" id="form-category">
+                                <option value="">Auto-Detect Category by AI</option>
+                                <option value="Robbery / Theft">Robbery / Theft</option>
+                                <option value="Cyber Crime">Cyber Crime</option>
+                                <option value="Vandalism / Harassment">Vandalism / Harassment</option>
+                                <option value="Assault / Physical Altercation">Assault / Physical Altercation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="form-date">Incident Date</label>
+                            <input type="date" class="cyber-input" id="form-date">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="form-time">Incident Time</label>
+                            <input type="time" class="cyber-input" id="form-time">
+                        </div>
+                        <div class="form-group form-full-width">
+                            <label class="form-label" for="form-location">Incident Location *</label>
+                            <input type="text" class="cyber-input" id="form-location" placeholder="e.g. Queens Plaza, Sector 4" required="">
+                        </div>
+                        <div class="form-group form-full-width">
+                            <label class="form-label" for="form-description">Detailed Description *</label>
+                            <textarea class="cyber-textarea" id="form-description" placeholder="Provide raw details of the occurrence. SPIDER-MAN AI will analyze priority scores and summarize details automatically." required=""></textarea>
+                        </div>
+                        <div class="form-group form-full-width">
+                            <label class="form-label">Evidence Upload &amp; Attachments (Photo/Video/Logs)</label>
+                            <div class="cyber-upload-area" id="form-upload-trigger">
+                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                <span class="upload-text">Drag evidence files here or click to simulate upload</span>
+                            </div>
+                            <div class="file-list-preview" id="upload-file-previews"></div>
+                        </div>
+                        <div class="form-group form-full-width">
+                            <label class="form-label" for="form-witness">Witness Information</label>
+                            <input type="text" class="cyber-input" id="form-witness" placeholder="Name, contact details, or notes of other observers">
+                        </div>
+                        <div class="form-full-width" style="margin-top:10px">
+                            <button type="submit" class="cyber-btn cyber-btn-primary"><i class="fa-solid fa-paper-plane"></i> File Security Request</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- AI holographic assistant visual side block -->
+                <aside class="flex-column" style="display:flex; flex-direction:column; gap:24px">
+                    <div class="glass-card ai-assistant-hud-card">
+                        <div class="hologram-visualizer-box">
+                            <canvas id="ai-hologram-canvas" class="hologram-canvas" width="0" height="0"></canvas>
+                            <div class="ai-status-indicator">
+                                <div class="ai-status-circle"></div>
+                                <span id="ai-indicator-status">SYSTEM NOMINAL - STREAMING GRID</span>
+                            </div>
+                        </div>
+
+                        <div class="ai-dialog-body">
+                            <div class="ai-dialog-title">SPIDER-MAN AI Core</div>
+                            <p class="ai-response-text" id="ai-response-text">
+                                Hello. Input your queries regarding city safety logs, pattern detection indexes, or case recommendations. I am listening.
+                            </p>
+                        </div>
+
+                        <div class="form-group" style="gap:10px">
+                            <input type="text" class="cyber-input" id="ai-chat-prompt" placeholder="Ask AI: &#39;show crime trends&#39;..." style="font-size:0.8rem">
+                            <div class="ai-control-buttons">
+                                <button type="button" class="cyber-btn cyber-btn-accent ai-mini-btn" id="btn-send-ai-chat" style="flex:1">Query Core</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Database Quick Registry View for command staff -->
+                    <div class="glass-card" id="all-complaints-hud" style="flex:1">
+                        <h3 class="card-title" style="margin-bottom:14px"><i class="fa-solid fa-list-ul"></i> Database Index</h3>
+                        <div style="overflow-x:auto">
+                            <table style="width:100%; border-collapse:collapse; font-size:0.75rem; text-align:left">
+                                <thead>
+                                    <tr style="border-bottom:1px solid var(--border-color); color:var(--text-muted)">
+                                        <th style="padding:10px">ID</th>
+                                        <th style="padding:10px">Citizen</th>
+                                        <th style="padding:10px">Priority</th>
+                                        <th style="padding:10px">Category</th>
+                                        <th style="padding:10px">Location</th>
+                                        <th style="padding:10px">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="complaints-table-body"><tr style="cursor: pointer;">
+            <td style="padding:14px; font-weight:600; color:var(--accent-blue); font-family:&#39;Orbitron&#39;">CMP-2026-9041</td>
+            <td style="padding:14px">Johnathan Osborn</td>
+            <td style="padding:14px"><span class="case-badge critical">Critical</span></td>
+            <td style="padding:14px">Robbery / Theft</td>
+            <td style="padding:14px">Queens Plaza, Sector 4</td>
+            <td style="padding:14px"><span class="case-badge started">Investigation Started</span></td>
+        </tr><tr style="cursor: pointer;">
+            <td style="padding:14px; font-weight:600; color:var(--accent-blue); font-family:&#39;Orbitron&#39;">CMP-2026-7842</td>
+            <td style="padding:14px">Mary Jane Watson</td>
+            <td style="padding:14px"><span class="case-badge high">High</span></td>
+            <td style="padding:14px">Cyber Crime</td>
+            <td style="padding:14px">Midtown Press Building</td>
+            <td style="padding:14px"><span class="case-badge review">Under Review</span></td>
+        </tr><tr style="cursor: pointer;">
+            <td style="padding:14px; font-weight:600; color:var(--accent-blue); font-family:&#39;Orbitron&#39;">CMP-2026-5310</td>
+            <td style="padding:14px">May Parker</td>
+            <td style="padding:14px"><span class="case-badge medium">Medium</span></td>
+            <td style="padding:14px">Vandalism / Harassment</td>
+            <td style="padding:14px">F.E.S.T.A. Community Center</td>
+            <td style="padding:14px"><span class="case-badge new">New</span></td>
+        </tr><tr style="cursor: pointer;">
+            <td style="padding:14px; font-weight:600; color:var(--accent-blue); font-family:&#39;Orbitron&#39;">CMP-2026-4402</td>
+            <td style="padding:14px">Miles Morales</td>
+            <td style="padding:14px"><span class="case-badge medium">Medium</span></td>
+            <td style="padding:14px">Assault / Physical Altercation</td>
+            <td style="padding:14px">Brooklyn Heights Skatepark</td>
+            <td style="padding:14px"><span class="case-badge resolved">Resolved</span></td>
+        </tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- C. CASE MANAGEMENT SYSTEM BOARD -->
+        <main class="page-container" id="cases-page">
+            <div class="page-header">
+                <h2>Incident Command Case Board</h2>
+                <p class="page-subtitle">Track individual criminal case timelines, examine evidence records, and log dispatcher reports.</p>
+            </div>
+
+            <div class="cases-board-layout">
+                <!-- Left: Active Cases Queue -->
+                <section class="glass-card">
+                    <h3 class="card-title" style="margin-bottom:16px"><i class="fa-solid fa-folder"></i> Incident Queue</h3>
+                    <div class="cases-list-panel" id="cases-list-panel"><div class="case-list-item active">
+            <div class="case-item-header">
+                <span class="case-item-id">CASE-9041</span>
+                <span class="case-badge started">Investigation Started</span>
+            </div>
+            <div class="case-item-title">Oscorp Battery Tech Hijack</div>
+            <div class="case-item-meta">
+                <span>Priority: <strong class="detail-pill-value priority-critical">Critical</strong></span>
+                <span>Assigned: Capt. Yuri Watanabe</span>
+            </div>
+        </div><div class="case-list-item ">
+            <div class="case-item-header">
+                <span class="case-item-id">CASE-7842</span>
+                <span class="case-badge review">Under Review</span>
+            </div>
+            <div class="case-item-title">Daily Bugle Cyber Raid</div>
+            <div class="case-item-meta">
+                <span>Priority: <strong class="detail-pill-value priority-high">High</strong></span>
+                <span>Assigned: Det. Jefferson Davis</span>
+            </div>
+        </div><div class="case-list-item ">
+            <div class="case-item-header">
+                <span class="case-item-id">CASE-5310</span>
+                <span class="case-badge new">New</span>
+            </div>
+            <div class="case-item-title">F.E.S.T.A. Entrance Gang Harassment</div>
+            <div class="case-item-meta">
+                <span>Priority: <strong class="detail-pill-value priority-medium">Medium</strong></span>
+                <span>Assigned: Officer Peter Parker</span>
+            </div>
+        </div><div class="case-list-item ">
+            <div class="case-item-header">
+                <span class="case-item-id">CASE-4402</span>
+                <span class="case-badge resolved">Resolved</span>
+            </div>
+            <div class="case-item-title">Brooklyn Skatepark Stun Altercation</div>
+            <div class="case-item-meta">
+                <span>Priority: <strong class="detail-pill-value priority-medium">Medium</strong></span>
+                <span>Assigned: Officer Peter Parker</span>
+            </div>
+        </div></div>
+                </section>
+
+                <!-- Right: Active Case Detail HUD -->
+                <section class="glass-card glow-cyan case-detail-panel">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+
+                    <!-- Title details row -->
+                    <div class="detail-row-header">
+                        <div class="detail-title-col">
+                            <div style="display:flex; align-items:center; gap:10px">
+                                <span class="case-badge new" id="detail-case-id">CASE-9041</span>
+                                <span class="case-badge started" id="detail-status-pill">Investigation Started</span>
+                            </div>
+                            <h2 style="margin-top:8px" id="detail-case-title">Oscorp Battery Tech Hijack</h2>
+                            <div class="detail-subtitle-meta">
+                                Linked Online Request: <span id="detail-complaint-id" style="color:var(--accent-blue)">CMP-2026-9041</span>
+                            </div>
+                        </div>
+
+                        <!-- Update Status Options for Officers -->
+                        <div class="detail-pills-row" style="display:flex; flex-direction:column; gap:8px; align-items:flex-end">
+                            <div class="detail-pill">
+                                <span>Priority:</span>
+                                <strong id="detail-priority-val" class="detail-pill-value priority-critical">Critical</strong>
+                            </div>
+                            <div class="detail-pill">
+                                <span>Assignee:</span>
+                                <select class="cyber-select" id="detail-assignee-select" style="padding:4px 8px; font-size:0.75rem; background:transparent; border:none; color:var(--text-white)">
+                                    <!-- Populated in App.js -->
+                                </select>
+                            </div>
+                            <div class="detail-pill">
+                                <span>Status:</span>
+                                <select class="cyber-select" id="detail-status-select" style="padding:4px 8px; font-size:0.75rem; background:transparent; border:none; color:var(--text-white)">
+                                    <option value="New">New</option>
+                                    <option value="Under Review">Under Review</option>
+                                    <option value="Investigation Started">Investigation Started</option>
+                                    <option value="Evidence Collection">Evidence Collection</option>
+                                    <option value="Pending Action">Pending Action</option>
+                                    <option value="Resolved">Resolved</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content body Grid -->
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px">
+                        
+                        <!-- Col 1: Citizen statement and timeline -->
+                        <div style="display:flex; flex-direction:column; gap:20px">
+                            <div>
+                                <div class="detail-block-title">Citizen Statement Info</div>
+                                <div style="display:flex; flex-direction:column; gap:6px; font-size:0.8rem; margin-bottom:12px">
+                                    <div><strong>Filer:</strong> <span id="detail-citizen-name">Johnathan Osborn</span></div>
+                                    <div><strong>Contact:</strong> <span id="detail-citizen-contact">+1-555-0199</span></div>
+                                    <div><strong>Location:</strong> <span id="detail-incident-loc">Queens Plaza, Sector 4</span></div>
+                                    <div><strong>Timestamp:</strong> <span id="detail-incident-time">2026-06-12 @ 22:45</span></div>
+                                </div>
+                                <div class="detail-desc-box" id="detail-description-body">A group of masked individuals carrying high-tech cutting tools breached the Oscorp logistics bay. They stole three cargo containers containing advanced battery prototypes and escaped in a black van towards the bridge.</div>
+                            </div>
+
+                            <div>
+                                <div class="detail-block-title">Investigation Timeline Log</div>
+                                <div class="timeline-track" id="timeline-track-container"><div class="timeline-node">
+                <div class="timeline-date">2026-06-12 23:00</div>
+                <div class="timeline-event">Complaint registered online by Citizen Osborn.</div>
+            </div><div class="timeline-node">
+                <div class="timeline-date">2026-06-12 23:15</div>
+                <div class="timeline-event">Case assigned to Capt. Yuri Watanabe. Priority marked CRITICAL due to stolen prototypes.</div>
+            </div><div class="timeline-node">
+                <div class="timeline-date">2026-06-13 01:30</div>
+                <div class="timeline-event">Officer dispatched to logistics bay. CCTV footage downloaded and filed under evidence.</div>
+            </div><div class="timeline-node">
+                <div class="timeline-date">2026-06-13 09:45</div>
+                <div class="timeline-event">Vehicle tracking requests sent for black van matching target plates.</div>
+            </div></div>
+                            </div>
+                        </div>
+
+                        <!-- Col 2: Evidence files and Officer dispatch notes -->
+                        <div style="display:flex; flex-direction:column; gap:20px">
+                            <div>
+                                <div class="detail-block-title">Telemetry &amp; Evidence Files</div>
+                                <div id="evidence-thumbnails" style="display:flex; gap:10px; flex-wrap:wrap"><div class="file-preview-badge"><i class="fas fa-file-image"></i> <span>Logistics security feed snapshot.png</span></div><div class="file-preview-badge"><i class="fas fa-file-image"></i> <span>Black van tire marks.jpg</span></div></div>
+                            </div>
+
+                            <div>
+                                <div class="detail-block-title">Precinct Dispatch Log &amp; Notes</div>
+                                <div class="notes-container" id="notes-chat-container"><div class="note-bubble ">
+                <div class="note-header">
+                    <span class="note-author ">Capt. Yuri Watanabe</span>
+                    <span>2026-06-13 02:00</span>
+                </div>
+                <div class="note-text">The suspects used plasma torches to slice open security locks. This is highly coordinated. Initiated contact with Oscorp's lead scientist for details on the battery chemistry.</div>
+            </div><div class="note-bubble ai-note">
+                <div class="note-header">
+                    <span class="note-author ai-author">SPIDER-MAN AI</span>
+                    <span>2026-06-13 09:47</span>
+                </div>
+                <div class="note-text">Cross-referenced van route. High probability of escaping into industrial storage units near Harlem docks. Suggest deploying drone patrol to warehouse cluster C.</div>
+            </div></div>
+                                <div class="note-input-row">
+                                    <input type="text" class="cyber-input" id="input-case-note" placeholder="Write field update or notes log..." style="flex:1; font-size:0.8rem">
+                                    <button type="button" class="cyber-btn cyber-btn-primary" id="btn-add-case-note" style="padding:10px 18px"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- D. CRIME ANALYTICS CENTER -->
+        <main class="page-container" id="analytics-page">
+            <div class="page-header">
+                <h2>Crime &amp; Intelligence Analytics</h2>
+                <p class="page-subtitle">Examine GIS hotspots and system-wide incident resolution matrices.</p>
+            </div>
+
+            <div class="analytics-grid">
+                <!-- Map / Heatmap canvas panel -->
+                <section class="glass-card glow-cyan">
+                    <div class="card-header-row">
+                        <div class="card-title"><i class="fa-solid fa-map-location-dot"></i> Interactive Hotspot GIS Screen</div>
+                    </div>
+                    <div class="heatmap-canvas-container">
+                        <img src="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/photo-1524661135-423995f22d0b" alt="New York Cyberpunk Map HUD Overlay" class="heatmap-img-overlay">
+                        <div class="radar-sweep-effect"></div>
+                        
+                        <!-- Hotspot Pulses overlay -->
+                        <div class="heatmap-pulse" style="top: 35%; left: 45%;"></div>
+                        <div class="heatmap-label" style="top: 35%; left: 45%;">Queens (Robbery)</div>
+
+                        <div class="heatmap-pulse orange" style="top: 55%; left: 60%;"></div>
+                        <div class="heatmap-label" style="top: 55%; left: 60%;">Midtown (Cyber Breach)</div>
+
+                        <div class="heatmap-pulse" style="top: 75%; left: 30%;"></div>
+                        <div class="heatmap-label" style="top: 75%; left: 30%;">Brooklyn (Assault)</div>
+                    </div>
+                </section>
+
+                <!-- AI Insights checklist summary -->
+                <aside class="glass-card">
+                    <h3 class="card-title" style="margin-bottom:14px"><i class="fa-solid fa-brain"></i> SPIDER-MAN AI Insights</h3>
+                    <div class="detail-desc-box" style="margin-bottom:16px; font-size:0.8rem">
+                        Grid telemetry indicates high-risk sectors are active due to battery thefts. Immediate actions recommended below.
+                    </div>
+                    <ul class="ai-insights-list" style="padding-left:0; list-style:none; display:flex; flex-direction:column; gap:12px">
+                        <li style="display:flex; gap:10px; align-items:flex-start; color:var(--text-white); font-size:0.8rem">
+                            <i class="fa-solid fa-shield-halved" style="color:var(--alert-red); margin-top:3px"></i>
+                            <div>
+                                <strong style="color:var(--alert-red)">High Risk Sector Alert:</strong>
+                                Queens harbor warehouse blocks indicate electronic load surges. Priority score 92%.
+                            </div>
+                        </li>
+                        <li style="display:flex; gap:10px; align-items:flex-start; color:var(--text-white); font-size:0.8rem">
+                            <i class="fa-solid fa-arrows-split-up-and-left" style="color:var(--accent-blue); margin-top:3px"></i>
+                            <div>
+                                <strong>Resource Allocation:</strong>
+                                Shift drone surveillance squads from Harlem to Queens Plaza corridors for patrol cycles.
+                            </div>
+                        </li>
+                        <li style="display:flex; gap:10px; align-items:flex-start; color:var(--text-white); font-size:0.8rem">
+                            <i class="fa-solid fa-network-wired" style="color:var(--warning-yellow); margin-top:3px"></i>
+                            <div>
+                                <strong>Emerging Cyber Vector:</strong>
+                                DDoS spikes target Bugle server node blocks. Instruct municipal providers to implement port rules.
+                            </div>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+
+            <!-- Resolution rates bottom graphs -->
+            <div class="dashboard-grid">
+                <div class="glass-card">
+                    <div class="card-title" style="margin-bottom:16px"><i class="fa-solid fa-chart-pie"></i> Case Resolution Distribution</div>
+                    <div style="height:200px; position:relative">
+                        <canvas id="chart-resolution-rate" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-title" style="margin-bottom:16px"><i class="fa-solid fa-users-gear"></i> Officer Resolution Rates</div>
+                    <div style="height:200px; position:relative">
+                        <canvas id="chart-officer-performance" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- E. OFFICER COMMAND CENTER -->
+        <main class="page-container" id="officer-page">
+            <div class="page-header">
+                <h2>Officer Tactical Command HUD</h2>
+                <p class="page-subtitle">Individual case queues, workload metrics, and daily field security checklists.</p>
+            </div>
+
+            <div class="officer-columns">
+                <!-- Officer info card & KPI grid -->
+                <section class="glass-card officer-performance-card">
+                    <!-- Selector -->
+                    <div class="form-group">
+                        <label class="form-label" for="officer-center-selector">Select Active Officer Profile</label>
+                        <select class="cyber-select" id="officer-center-selector" onchange="renderOfficerStats(); playAudioPing(&#39;click&#39;)"><option value="Capt. Yuri Watanabe">Capt. Yuri Watanabe</option><option value="Det. Jefferson Davis">Det. Jefferson Davis</option><option value="Officer Peter Parker">Officer Peter Parker</option><option value="Officer Gwen Stacy">Officer Gwen Stacy</option></select>
+                    </div>
+
+                    <div class="officer-profile-hud">
+                        <div class="officer-avatar" id="off-hud-avatar">👮‍♀️</div>
+                        <div class="officer-profile-text">
+                            <h3 id="off-hud-name">Capt. Yuri Watanabe</h3>
+                            <p id="off-hud-rank">Captain / Special Cases</p>
+                        </div>
+                    </div>
+
+                    <div class="officer-kpis-grid">
+                        <div class="officer-mini-kpi">
+                            <span style="font-size:0.7rem; color:var(--text-muted)">Cases Assigned</span>
+                            <div class="mini-kpi-val" id="off-kpi-assigned">3</div>
+                        </div>
+                        <div class="officer-mini-kpi">
+                            <span style="font-size:0.7rem; color:var(--text-muted)">Solved Cases</span>
+                            <div class="mini-kpi-val" id="off-kpi-solved">28</div>
+                        </div>
+                        <div class="officer-mini-kpi">
+                            <span style="font-size:0.7rem; color:var(--text-muted)">Avg Dispatch Response</span>
+                            <div class="mini-kpi-val" id="off-kpi-response">4.8m</div>
+                        </div>
+                        <div class="officer-mini-kpi">
+                            <span style="font-size:0.7rem; color:var(--text-muted)">Resolution Rate</span>
+                            <div class="mini-kpi-val" id="off-kpi-satisfaction">94%</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Assigned case board & tasks -->
+                <div style="display:flex; flex-direction:column; gap:24px">
+                    <section class="glass-card glow-cyan">
+                        <h3 class="card-title" style="margin-bottom:14px"><i class="fa-solid fa-list-check"></i> Assigned Case Registry Queue</h3>
+                        <div style="overflow-x:auto">
+                            <table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left">
+                                <thead>
+                                    <tr style="border-bottom:1px solid var(--border-color); color:var(--text-muted)">
+                                        <th style="padding:10px">Case ID</th>
+                                        <th style="padding:10px">Title</th>
+                                        <th style="padding:10px">Priority</th>
+                                        <th style="padding:10px">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="officer-queue-tbody"><tr style="cursor: pointer;">
+                    <td style="padding:12px; font-weight:600; color:var(--accent-blue); font-family:&#39;Orbitron&#39;">CASE-9041</td>
+                    <td style="padding:12px">Oscorp Battery Tech Hijack</td>
+                    <td style="padding:12px"><span class="case-badge critical">Critical</span></td>
+                    <td style="padding:12px"><span class="case-badge started">Investigation Started</span></td>
+                </tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="glass-card">
+                        <h3 class="card-title" style="margin-bottom:16px"><i class="fa-solid fa-tasks"></i> Daily Task Checklist</h3>
+                        <div class="officer-tasks-list">
+                            <div class="task-item-row">
+                                <label class="task-checkbox-col">
+                                    <input type="checkbox" checked="">
+                                    <span>Download security log dumps for the Bugle servers</span>
+                                </label>
+                                <span class="task-tag high">High</span>
+                            </div>
+                            <div class="task-item-row">
+                                <label class="task-checkbox-col">
+                                    <input type="checkbox">
+                                    <span>Deploy drone sweep cycle at Queens Plaza harbor warehouses</span>
+                                </label>
+                                <span class="task-tag critical">Critical</span>
+                            </div>
+                            <div class="task-item-row">
+                                <label class="task-checkbox-col">
+                                    <input type="checkbox">
+                                    <span>Conduct interview with F.E.S.T.A community chef</span>
+                                </label>
+                                <span class="task-tag routine">Routine</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- F. CITIZEN PORTAL -->
+        <main class="page-container" id="citizen-portal-page">
+            <div class="page-header">
+                <h2>Citizen Engagement Portal</h2>
+                <p class="page-subtitle">Submit incident alerts, check active complaints status, and look up emergency assistance nodes.</p>
+            </div>
+
+            <div class="citizen-tabs-section">
+                <!-- Submit and Tracker actions grid -->
+                <div class="dashboard-grid">
+                    <!-- Fast Action buttons -->
+                    <div class="glass-card glow-cyan" style="grid-column: span 2; display:flex; flex-direction:column; justify-content:space-between">
+                        <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                        <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                        <div>
+                            <h3 class="card-title" style="margin-bottom:10px"><i class="fa-solid fa-shield-heart"></i> Online Complaint submission</h3>
+                            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5">
+                                If you witness a security incident, cyber-attack, or physical hazard, register a case immediately. Our automated system will log details, notify area dispatch officers, and assign an investigation ID.
+                            </p>
+                        </div>
+                        <div style="margin-top:20px">
+                            <button class="cyber-btn cyber-btn-accent" onclick="navigatePage(&#39;complaints&#39;); playAudioPing(&#39;click&#39;)"><i class="fa-solid fa-square-plus"></i> File Incident Request</button>
+                        </div>
+                    </div>
+
+                    <!-- Tracker query box -->
+                    <div class="glass-card" style="grid-column: span 2;">
+                        <h3 class="card-title" style="margin-bottom:10px"><i class="fa-solid fa-magnifying-glass-location"></i> Track Registered Complaint</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px">Enter your generated Complaint ID to check resolution updates and timeline milestones.</p>
+                        <div class="citizen-track-bar">
+                            <div class="track-input-group">
+                                <input type="text" class="cyber-input" id="citizen-tracker-search" placeholder="e.g. CMP-2026-9041" style="flex:1">
+                                <button class="cyber-btn cyber-btn-primary" id="btn-track-search">Search Registry</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tracker tracking nodes display (Only visible on query search) -->
+                <div class="glass-card" id="tracker-result-hud" style="display:none">
+                    <h3 class="card-title"><i class="fa-solid fa-route"></i> Case Tracking Telemetry</h3>
+                    
+                    <div style="margin-top:16px; font-size:0.85rem; display:grid; grid-template-columns:1fr 1fr; gap:20px">
+                        <div>
+                            <div><strong>Target ID:</strong> <span id="track-res-id" style="color:var(--accent-blue)">CMP-2026-9041</span></div>
+                            <div><strong>Incident Category:</strong> <span id="track-res-category">Robbery</span></div>
+                        </div>
+                        <div>
+                            <div><strong>Location:</strong> <span id="track-res-location">Queens Plaza</span></div>
+                            <div><strong>Assigned Officer Node:</strong> <span id="track-res-assigned">Capt. Yuri Watanabe</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Step Tracker bar -->
+                    <div class="tracker-steps-visual">
+                        <div class="tracker-line-progress" id="tracker-line-progress"></div>
+                        <div class="tracker-step-node completed">
+                            <div class="step-node-dot">1</div>
+                            <div class="step-node-label">Submitted</div>
+                        </div>
+                        <div class="tracker-step-node">
+                            <div class="step-node-dot">2</div>
+                            <div class="step-node-label">Under Review</div>
+                        </div>
+                        <div class="tracker-step-node">
+                            <div class="step-node-dot">3</div>
+                            <div class="step-node-label">Investigation</div>
+                        </div>
+                        <div class="tracker-step-node">
+                            <div class="step-node-dot">4</div>
+                            <div class="step-node-label">Evidence</div>
+                        </div>
+                        <div class="tracker-step-node">
+                            <div class="step-node-dot">5</div>
+                            <div class="step-node-label">Resolved</div>
+                        </div>
+                    </div>
+
+                    <!-- Steps Timeline listing -->
+                    <div style="border-top:1px solid var(--border-color); padding-top:16px; margin-top:20px">
+                        <h4 style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px">Status History Logs</h4>
+                        <ul id="tracker-res-timeline" style="list-style:none; padding-left:0">
+                            <!-- Dynamic logs -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Emergency Dispatch contacts -->
+                <section class="glass-card">
+                    <h3 class="card-title" style="margin-bottom:14px"><i class="fa-solid fa-phone-volume"></i> Emergency Hotlines</h3>
+                    <div class="emergency-grid">
+                        <div class="emergency-contact-card">
+                            <div class="emergency-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="emergency-info">
+                                <h4>Precinct Dispatch</h4>
+                                <p>911-CORE</p>
+                            </div>
+                        </div>
+                        <div class="emergency-contact-card">
+                            <div class="emergency-icon"><i class="fa-solid fa-server"></i></div>
+                            <div class="emergency-info">
+                                <h4>Cyber Response Unit</h4>
+                                <p>555-CYBER</p>
+                            </div>
+                        </div>
+                        <div class="emergency-contact-card">
+                            <div class="emergency-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                            <div class="emergency-info">
+                                <h4>First Aid Dispatch</h4>
+                                <p>555-RESCUE</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- G. SUCCESS STORIES GALLERY -->
+        <main class="page-container" id="success-stories-page">
+            <div class="page-header">
+                <h2>Resolution Success Gallery</h2>
+                <p class="page-subtitle">Showcasing public safety accomplishments, completed apprehensions, and neighborhood security improvements.</p>
+            </div>
+
+            <!-- Filter Categories tabs -->
+            <div class="gallery-filter-tabs">
+                <button class="role-btn active gallery-filter-btn" data-filter="all">All Stories</button>
+                <button class="role-btn gallery-filter-btn" data-filter="apprehension">Apprehensions</button>
+                <button class="role-btn gallery-filter-btn" data-filter="prevention">Crime Prevention</button>
+                <button class="role-btn gallery-filter-btn" data-filter="community">Community Initiatives</button>
+            </div>
+
+            <section class="gallery-grid" id="success-gallery-grid"><div class="glass-card gallery-item-card">
+            <div class="gallery-image-box">
+                
+            <svg class="gallery-svg-art" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100%" height="100%" fill="#0F0F1A"></rect>
+                <circle cx="150" cy="90" r="60" fill="none" stroke="#B026FF" stroke-width="1" opacity="0.3"></circle>
+                <path d="M 150,20 L 150,160 M 70,90 L 230,90" stroke="#00C8FF" stroke-width="0.5" opacity="0.4"></path>
+                <rect x="110" y="60" width="80" height="60" rx="8" fill="rgba(176, 38, 255, 0.08)" stroke="#B026FF" stroke-width="1.5"></rect>
+                <path d="M 125,90 L 175,90 M 150,65 L 150,115" stroke="#FF3B3B" stroke-width="2"></path>
+                <circle cx="150" cy="90" r="4" fill="#00FF99"></circle>
+                <!-- Web strands -->
+                <path d="M0,0 Q150,90 300,0 M0,180 Q150,90 300,180" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4" fill="none"></path>
+            </svg>
+        
+                <span class="gallery-tag-badge">apprehension</span>
+            </div>
+            <div class="gallery-card-content">
+                <h3>Rhino Rampage Stopped in Financial District</h3>
+                <p>An armored thief, using mechanical power suits, broke into the Federal Reserve vault. Special tactics team and city units cordoned off the block, using web-tether simulation tech developed by Spider-Man AI to disable the suit's hydraulics, arresting the suspect without any civilian casualties.</p>
+                <div class="gallery-meta-list">
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Agency Involved:</span>
+                        <span class="gallery-meta-val">NYPD Heavy Tactical Squad &amp; Special Tech Unit</span>
+                    </div>
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Date:</span>
+                        <span class="gallery-meta-val">2026-06-08</span>
+                    </div>
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Outcome:</span>
+                        <span class="gallery-meta-val" style="color:var(--success-green)">Suspect apprehended; $45M in bonds secured.</span>
+                    </div>
+                </div>
+            </div>
+        </div><div class="glass-card gallery-item-card">
+            <div class="gallery-image-box">
+                
+            <svg class="gallery-svg-art" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100%" height="100%" fill="#0F0F1A"></rect>
+                <!-- Cyber Shield -->
+                <polygon points="150,30 210,60 210,120 150,150 90,120 90,60" fill="rgba(0, 200, 255, 0.08)" stroke="#00C8FF" stroke-width="1.5"></polygon>
+                <polygon points="150,45 195,67 195,112 150,135 105,112 105,67" fill="none" stroke="#7D2AE8" stroke-dasharray="3" stroke-width="1"></polygon>
+                <circle cx="150" cy="90" r="10" fill="#00FF99" opacity="0.8"></circle>
+                <path d="M 144,90 L 148,94 L 156,86" stroke="#0A0A12" stroke-width="2" fill="none"></path>
+                <!-- Binary web lines -->
+                <path d="M50,40 Q150,90 250,40" stroke="rgba(0, 200, 255, 0.15)" stroke-width="1" fill="none"></path>
+                <path d="M50,140 Q150,90 250,140" stroke="rgba(0, 200, 255, 0.15)" stroke-width="1" fill="none"></path>
+            </svg>
+        
+                <span class="gallery-tag-badge">prevention</span>
+            </div>
+            <div class="gallery-card-content">
+                <h3>Harlem Cyber Heist Blocked</h3>
+                <p>SPIDER-MAN AI flagged automated ping spikes on the municipal water grids. It isolated the intrusion source, tracing it back to a rogue syndicate base, and redirected the server load, preventing the shutdown of critical cooling networks for 120,000 citizens.</p>
+                <div class="gallery-meta-list">
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Agency Involved:</span>
+                        <span class="gallery-meta-val">Cyber Command &amp; Municipal Defense Team</span>
+                    </div>
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Date:</span>
+                        <span class="gallery-meta-val">2026-06-10</span>
+                    </div>
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Outcome:</span>
+                        <span class="gallery-meta-val" style="color:var(--success-green)">Infrastructure protected; grid vulnerability patched.</span>
+                    </div>
+                </div>
+            </div>
+        </div><div class="glass-card gallery-item-card">
+            <div class="gallery-image-box">
+                
+            <svg class="gallery-svg-art" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100%" height="100%" fill="#0F0F1A"></rect>
+                <!-- Community Hearts Web -->
+                <path d="M150,45 C150,45 130,25 110,45 C90,65 150,125 150,125 C150,125 210,65 190,45 C170,25 150,45 150,45 Z" fill="rgba(176, 38, 255, 0.08)" stroke="#B026FF" stroke-width="1.5"></path>
+                <circle cx="150" cy="55" r="12" fill="rgba(0, 255, 153, 0.1)" stroke="#00FF99" stroke-width="1"></circle>
+                <circle cx="120" cy="85" r="8" fill="rgba(0, 200, 255, 0.1)" stroke="#00C8FF" stroke-width="1"></circle>
+                <circle cx="180" cy="85" r="8" fill="rgba(0, 200, 255, 0.1)" stroke="#00C8FF" stroke-width="1"></circle>
+                <line x1="150" y1="55" x2="120" y2="85" stroke="rgba(255,255,255,0.2)" stroke-width="0.75"></line>
+                <line x1="150" y1="55" x2="180" y2="85" stroke="rgba(255,255,255,0.2)" stroke-width="0.75"></line>
+            </svg>
+        
+                <span class="gallery-tag-badge">community</span>
+            </div>
+            <div class="gallery-card-content">
+                <h3>Youth Tech Safety Initiative Launches</h3>
+                <p>In partnership with Brooklyn Schools, the police department held safety workshops focusing on cyber-hygiene and drone operation safety rules. Over 1,200 students graduated, resulting in a 40% reduction in youth online scam complaints in District 6.</p>
+                <div class="gallery-meta-list">
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Agency Involved:</span>
+                        <span class="gallery-meta-val">Community Relations Division</span>
+                    </div>
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Date:</span>
+                        <span class="gallery-meta-val">2026-06-05</span>
+                    </div>
+                    <div class="gallery-meta-row">
+                        <span class="gallery-meta-lbl">Outcome:</span>
+                        <span class="gallery-meta-val" style="color:var(--success-green)">A+ Citizen feedback score; community youth outreach boosted.</span>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+        </main>
+
+        <!-- H. REAL-TIME MONITORING CENTER -->
+        <main class="page-container" id="monitoring-page">
+            <div class="page-header">
+                <h2>Real-Time Monitoring Ticker</h2>
+                <p class="page-subtitle">Active sensor feeds, municipal grid telemetry logs, and officer command channel traffic.</p>
+            </div>
+
+            <div class="monitoring-grid-layout">
+                <!-- Live Ticker list -->
+                <section class="glass-card glow-red">
+                    <div class="corner-accent tl"></div><div class="corner-accent tr"></div>
+                    <div class="corner-accent bl"></div><div class="corner-accent br"></div>
+                    <div class="card-header-row">
+                        <div class="card-title" style="color:var(--alert-red)"><i class="fa-solid fa-tower-broadcast"></i> Live Dispatch Feed</div>
+                        <span class="ticker-heartbeat" style="background:rgba(255,59,59,0.05); border-color:rgba(255,59,59,0.25); color:var(--alert-red)">
+                            <div class="heartbeat-dot" style="background-color:var(--alert-red)"></div>
+                            <span>STREAM ACTIVE</span>
+                        </span>
+                    </div>
+                    <div class="live-feed-ticker" id="live-feed-ticker-container"><div class="ticker-item-card">
+            <div class="ticker-left-content">
+                <div class="ticker-level-indicator high"></div>
+                <div class="ticker-details">
+                    <h5>High: Server breach alert detected at Oscorp Mainframe Core.</h5>
+                    <span>Area: <strong class="ticker-area-tag">Midtown</strong></span>
+                </div>
+            </div>
+            <div class="ticker-right-meta">
+                <span class="case-badge high">High</span>
+                <span class="ticker-time">Just Now</span>
+            </div>
+        </div><div class="ticker-item-card">
+            <div class="ticker-left-content">
+                <div class="ticker-level-indicator critical"></div>
+                <div class="ticker-details">
+                    <h5>Emergency SOS: Active alarms triggered at Oscorp lab block 3.</h5>
+                    <span>Area: <strong class="ticker-area-tag">Midtown</strong></span>
+                </div>
+            </div>
+            <div class="ticker-right-meta">
+                <span class="case-badge critical">Critical</span>
+                <span class="ticker-time">Just Now</span>
+            </div>
+        </div><div class="ticker-item-card">
+            <div class="ticker-left-content">
+                <div class="ticker-level-indicator high"></div>
+                <div class="ticker-details">
+                    <h5>Officer Davis initiated foot pursuit of robbery suspect.</h5>
+                    <span>Area: <strong class="ticker-area-tag">Harlem</strong></span>
+                </div>
+            </div>
+            <div class="ticker-right-meta">
+                <span class="case-badge high">High</span>
+                <span class="ticker-time">1m ago</span>
+            </div>
+        </div><div class="ticker-item-card">
+            <div class="ticker-left-content">
+                <div class="ticker-level-indicator low"></div>
+                <div class="ticker-details">
+                    <h5>Traffic gridlock due to minor collision on 5th Avenue.</h5>
+                    <span>Area: <strong class="ticker-area-tag">Midtown</strong></span>
+                </div>
+            </div>
+            <div class="ticker-right-meta">
+                <span class="case-badge low">Low</span>
+                <span class="ticker-time">3m ago</span>
+            </div>
+        </div><div class="ticker-item-card">
+            <div class="ticker-left-content">
+                <div class="ticker-level-indicator medium"></div>
+                <div class="ticker-details">
+                    <h5>Citizen report: Suspicious group gathering near subway entrance.</h5>
+                    <span>Area: <strong class="ticker-area-tag">Brooklyn</strong></span>
+                </div>
+            </div>
+            <div class="ticker-right-meta">
+                <span class="case-badge medium">Medium</span>
+                <span class="ticker-time">5m ago</span>
+            </div>
+        </div><div class="ticker-item-card">
+            <div class="ticker-left-content">
+                <div class="ticker-level-indicator low"></div>
+                <div class="ticker-details">
+                    <h5>Officer Stacy completed community patrol cycle.</h5>
+                    <span>Area: <strong class="ticker-area-tag">Queens</strong></span>
+                </div>
+            </div>
+            <div class="ticker-right-meta">
+                <span class="case-badge low">Low</span>
+                <span class="ticker-time">7m ago</span>
+            </div>
+        </div><div class="ticker-item-card">
+            <div class="ticker-left-content">
+                <div class="ticker-level-indicator high"></div>
+                <div class="ticker-details">
+                    <h5>High-voltage surge detected on power grid substations.</h5>
+                    <span>Area: <strong class="ticker-area-tag">Bronx</strong></span>
+                </div>
+            </div>
+            <div class="ticker-right-meta">
+                <span class="case-badge high">High</span>
+                <span class="ticker-time">10m ago</span>
+            </div>
+        </div></div>
+                </section>
+
+                <!-- City safety statistics panel -->
+                <aside class="glass-card">
+                    <h3 class="card-title" style="margin-bottom:14px"><i class="fa-solid fa-compass"></i> City Grid Telemetry</h3>
+                    
+                    <div style="display:flex; flex-direction:column; gap:20px; font-size:0.85rem">
+                        <div>
+                            <div class="kpi-label" style="margin-bottom:8px">City Security Status</div>
+                            <div style="font-family:&#39;Orbitron&#39;; font-size:1.4rem; font-weight:700; color:var(--success-green); text-shadow:0 0 10px var(--success-green-glow)">
+                                <i class="fa-solid fa-circle-check"></i> SECURE
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="kpi-label" style="margin-bottom:6px">Active Patrol Drones</div>
+                            <div style="font-weight:600">32 Units Deployable</div>
+                        </div>
+
+                        <div>
+                            <div class="kpi-label" style="margin-bottom:6px">Pre-Emptive Patrol Routes</div>
+                            <div style="font-weight:600">Route 4 &amp; Route 9 (Active)</div>
+                        </div>
+
+                        <div>
+                            <div class="kpi-label" style="margin-bottom:6px">Precinct Comm Signals</div>
+                            <div style="font-weight:600; color:var(--success-green)">100% Signal Strengths</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- I. SETTINGS HUD PAGE -->
+        <main class="page-container" id="settings-page">
+            <div class="page-header">
+                <h2>Precinct Settings &amp; Administration</h2>
+                <p class="page-subtitle">Configure holographic visuals, telemetry logs, and interface sound preferences.</p>
+            </div>
+
+            <div class="form-grid-layout">
+                <!-- Settings options panel -->
+                <section class="glass-card">
+                    <div class="settings-section-block">
+                        <h3 class="card-title"><i class="fa-solid fa-sliders"></i> Interface Configuration</h3>
+                        
+                        <div class="setting-option-row">
+                            <div class="setting-text-col">
+                                <h4>UI Sound Effects</h4>
+                                <p>Enable electronic chimes and warning notifications audio.</p>
+                            </div>
+                            <label class="cyber-switch">
+                                <input type="checkbox" id="settings-sfx-toggle" checked="">
+                                <span class="cyber-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-option-row">
+                            <div class="setting-text-col">
+                                <h4>High Contrast Glow Mod</h4>
+                                <p>Increase neon glow border brightness values on cards.</p>
+                            </div>
+                            <label class="cyber-switch">
+                                <input type="checkbox" checked="">
+                                <span class="cyber-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section-block">
+                        <h3 class="card-title"><i class="fa-solid fa-user-lock"></i> Security &amp; Role Controls</h3>
+                        
+                        <div class="setting-option-row">
+                            <div class="setting-text-col">
+                                <h4>Encrypt Database Comm</h4>
+                                <p>Verify cryptographic handshakes on incident transactions.</p>
+                            </div>
+                            <label class="cyber-switch">
+                                <input type="checkbox" checked="">
+                                <span class="cyber-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-option-row">
+                            <div class="setting-text-col">
+                                <h4>Automatic AI Patrol Dispatch</h4>
+                                <p>Allow SPIDER-MAN AI to dispatch drone backups to high-risk areas.</p>
+                            </div>
+                            <label class="cyber-switch">
+                                <input type="checkbox">
+                                <span class="cyber-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Audit Logs sidebar panel -->
+                <aside class="glass-card">
+                    <h3 class="card-title" style="margin-bottom:14px"><i class="fa-solid fa-shield-halved"></i> Security System Audit Log</h3>
+                    <div style="overflow-x:auto">
+                        <table class="audit-logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Node</th>
+                                    <th>Event</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-logs-tbody"><tr>
+            <td style="color:var(--text-muted)">2026-06-13 22:15:02</td>
+            <td style="font-weight:600; color:var(--accent-blue)">SYSTEM_DAEMON</td>
+            <td>Role switcher state updated to: Chief Command</td>
+            <td><span class="audit-status success"><i class="fas fa-check-circle"></i> Success</span></td>
+        </tr><tr>
+            <td style="color:var(--text-muted)">2026-06-13 21:55:40</td>
+            <td style="font-weight:600; color:var(--accent-blue)">CAPT_WATANABE</td>
+            <td>Assigned CASE-9041 route tracking optimization</td>
+            <td><span class="audit-status success"><i class="fas fa-check-circle"></i> Success</span></td>
+        </tr><tr>
+            <td style="color:var(--text-muted)">2026-06-13 21:30:11</td>
+            <td style="font-weight:600; color:var(--accent-blue)">OFFICER_PARKER</td>
+            <td>Uploaded evidence asset: Skatepark video clip.mp4</td>
+            <td><span class="audit-status success"><i class="fas fa-check-circle"></i> Success</span></td>
+        </tr><tr>
+            <td style="color:var(--text-muted)">2026-06-13 19:22:18</td>
+            <td style="font-weight:600; color:var(--accent-blue)">GATEWAY_WAN</td>
+            <td>External request block on public port 443 (DDoS vector)</td>
+            <td><span class="audit-status warning"><i class="fas fa-exclamation-triangle"></i> Warning</span></td>
+        </tr><tr>
+            <td style="color:var(--text-muted)">2026-06-13 15:00:10</td>
+            <td style="font-weight:600; color:var(--accent-blue)">CITIZEN_ANONYMOUS</td>
+            <td>Database transaction registered: CMP-2026-5310</td>
+            <td><span class="audit-status success"><i class="fas fa-check-circle"></i> Success</span></td>
+        </tr></tbody>
+                        </table>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Scripts Integration -->
+    <script src="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/data.js"></script>
+    <script src="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/ai_assistant.js"></script>
+    <script src="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/background_web.js"></script>
+    <script src="./SPIDER-MAN _ Public Safety &amp; Incident Command Dashboard_files/app.js"></script>
+
+
+<canvas id="bg-spiderweb-canvas" width="1366" height="599" style="position: fixed; top: 0px; left: 0px; width: 100vw; height: 100vh; z-index: -2; pointer-events: none;"></canvas></body></html>
